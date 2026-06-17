@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" 
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout-1}">
+<head>
+    <meta charset="UTF-8">
+    <title>Products List</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="card">
+        <div class="card-header">Products List</div>
+        <div class="card-body">
+            <div class="mb-3" sec:authorize="hasRole('ADMIN')">
+                <a class="btn btn-outline-primary" th:href="@{/admin/add-new-product}">New Product</a>
+            </div>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>ID</th><th>Name</th><th>Price</th><th>Quantity</th><th sec:authorize="hasRole('ADMIN')">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p:${productsList}">
+                    <td th:text="${p.id}"></td>
+                    <td th:text="${p.name}"></td>
+                    <td th:text="${p.price}"></td>
+                    <td th:text="${p.quantity}"></td>
+                    <td sec:authorize="hasRole('ADMIN')">
+                        <form th:action="@{/admin/delete}" method="post" style="display:inline">
+                            <input type="hidden" name="id" th:value="${p.id}">
+                            <button type="submit" onclick="return confirm('Are you sure?')" class="btn btn-danger">
+                                Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+</div>
+</body>
+</html>
